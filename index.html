@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MalwareScan — Ransomware Detection Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --nav: #0b2447;
+      --accent: #00bfff;
+      --panel: #ffffff;
+      --text: #222;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* Header */
+    header {
+      background: var(--nav);
+      color: #fff;
+      padding: 0.8rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .logo { font-size: 1.5rem; }
+    .site-title { margin: 0; font-weight: 600; }
+    .tagline { margin: 0; font-size: 0.85rem; opacity: 0.9; }
+
+    /* Menu button */
+    .menu-btn {
+      background: transparent;
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 100px 20px;
+      background: linear-gradient(135deg, #19376d 0%, #576cbc 100%);
+      color: #fff;
+    }
+    .hero h1 { font-size: 2.6rem; margin: 0 0 8px; }
+    .hero p { margin: 0 0 24px; opacity: 0.95; font-size: 1.1rem; }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 26px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background 0.3s;
+    }
+    .btn-primary:hover {
+      background: #0095d9;
+    }
+
+    /* Off-canvas menu panel */
+    .offcanvas {
+      position: fixed;
+      top: 0;
+      right: -380px;
+      width: 360px;
+      height: 100%;
+      background: var(--panel);
+      box-shadow: -10px 0 30px rgba(11, 36, 71, 0.15);
+      transition: right .35s ease;
+      z-index: 40;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .offcanvas.open { right: 0; }
+    .offcanvas .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .close-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Menu list */
+    .menu-list { list-style: none; padding: 0; margin: 8px 0; border-top: 1px solid #f0f0f0; }
+    .menu-list li {
+      padding: 10px 6px;
+      cursor: pointer;
+      border-bottom: 1px solid #f4f6f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .menu-list li:hover { background: #fbfdff; }
+    .menu-list li.active { background: #f0fbff; }
+
+    .menu-content {
+      margin-top: 8px;
+      padding: 10px;
+      background: #fbfdff;
+      border-radius: 8px;
+      flex: 1;
+      overflow: auto;
+      font-size: 0.95rem;
+      color: #223;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .offcanvas { width: 100%; right: -100%; }
+      .offcanvas.open { right: 0; }
+    }
+
+    footer { padding: 16px; text-align: center; color: #666; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">🛡️</div>
+      <div>
+        <div class="site-title">MalwareScan</div>
+        <div class="tagline">Advanced Ransomware Detection</div>
+      </div>
+    </div>
+    <div>
+      <button class="menu-btn" id="openMenu">☰ Menu</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>MalwareScan</h1>
+    <p>Protect your files — fast, safe, and simple.</p>
+    <a href="/gmail_integration" class="btn-primary">🚀 Start Scanning</a>
+  </section>
+
+  <!-- Off-canvas Menu -->
+  <aside class="offcanvas" id="panel">
+    <div class="panel-header">
+      <h3>Menu</h3>
+      <button class="close-btn" id="closeMenu">✕</button>
+    </div>
+
+    <ul class="menu-list" id="menuList">
+      <li data-key="goal" class="active">🎯 Goal</li>
+      <li data-key="features">⚙️ Features</li>
+      <li data-key="about">ℹ️ About</li>
+      <li onclick="window.location.href='/awareness'">🛡️ Awareness</li>  <!-- 🔥 NEW -->
+      <li data-key="quiz"><a href="/quiz">📝 Take the Quiz</a></li>
+    </ul>
+
+    <div class="menu-content" id="menuContent">
+      <h4>🎯 Our Goal</h4>
+      <p>To provide a secure, automated, and integrable solution for detecting malicious behaviors within uploaded files.</p>
+    </div>
+  </aside>
+
+  <footer>
+    © 2025 MalwareScan — All Rights Reserved.
+  </footer>
+
+  <script>
+    const openBtn = document.getElementById('openMenu');
+    const closeBtn = document.getElementById('closeMenu');
+    const panel = document.getElementById('panel');
+    const menuList = document.getElementById('menuList');
+    const menuContent = document.getElementById('menuContent');
+
+    const contents = {
+      goal: {
+        title: '🎯 Our Goal',
+        html: '<p>To provide a secure, automated, and integrable solution for detecting malicious behaviors within uploaded files.</p>'
+      },
+      features: {
+        title: '⚙️ Platform Features',
+        html: '<ul><li>Real-time file analysis and threat detection.</li><li>Integration with VirusTotal for higher accuracy.</li><li>Simple, user-friendly web interface.</li><li>Instant alerts and detailed reports.</li></ul>'
+      },
+      about: {
+        title: 'ℹ️ About SecureScan',
+        html: '<p>SecureScan is a cloud-based ransomware detection platform built to protect individuals and organizations from potential ransomware threats efficiently and effectively.</p>'
+      }
+    };
+
+    openBtn.addEventListener('click', () => panel.classList.add('open'));
+    closeBtn.addEventListener('click', () => panel.classList.remove('open'));
+
+    menuList.addEventListener('click', e => {
+      const li = e.target.closest('li');
+      if (!li) return;
+      document.querySelectorAll('#menuList li').forEach(el => el.classList.remove('active'));
+      li.classList.add('active');
+      const key = li.dataset.key;
+      menuContent.innerHTML = '<h4>' + contents[key].title + '</h4>' + contents[key].html;
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+

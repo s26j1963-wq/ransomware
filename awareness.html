@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ransomware Awareness Portal</title>
+
+<!-- Page Style -->
+<style>
+body {
+  font-family: "Segoe UI", sans-serif;
+  margin: 0;
+  background: #f5f7fa;
+  color: #222;
+}
+header {
+  background-color: #2b3a67;
+  color: white;
+  padding: 15px 30px;
+  text-align: center;
+}
+nav {
+  display: flex;
+  justify-content: center;
+  background: #182952;
+  flex-wrap: wrap;
+}
+nav a {
+  color: white;
+  padding: 14px 20px;
+  text-decoration: none;
+  font-weight: bold;
+}
+nav a:hover {
+  background: #394867;
+  transition: 0.3s;
+}
+section {
+  padding: 20px 40px;
+}
+h2 {
+  color: #182952;
+}
+.article-box {
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  justify-items: center;
+  margin-top: 20px;
+}
+.video-grid iframe {
+  width: 100%;
+  max-width: 360px;
+  height: 215px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+.video-grid iframe:hover {
+  transform: scale(1.05);
+}
+#youtube-search {
+  margin-top: 30px;
+  text-align: center;
+}
+#youtube-search input {
+  width: 60%;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+#youtube-search button {
+  padding: 10px 15px;
+  background-color: #2b3a67;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+#youtube-search button:hover {
+  background: #1f2c50;
+}
+footer {
+  text-align: center;
+  background-color: #182952;
+  color: white;
+  padding: 10px;
+  margin-top: 40px;
+}
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.video-grid iframe {
+  width: 100%;
+  height: 200px;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Ransomware Awareness and Prevention</h1>
+  <p>Stay informed. Stay secure.</p>
+</header>
+
+<nav>
+  <a href="#about">What is Ransomware?</a>
+  <a href="#how">How It Works</a>
+  <a href="#prevention">Prevention Tips</a>
+  <a href="#videos">Awareness Videos</a>
+</nav>
+
+<section id="about">
+  <h2>What is Ransomware?</h2>
+  <div class="article-box">
+    <p>
+      Ransomware is a type of malicious software that encrypts a user's files and demands payment to restore access.
+      It often spreads through phishing emails, malicious attachments, or infected websites.
+    </p>
+  </div>
+</section>
+
+<section id="how">
+  <h2>How Ransomware Works</h2>
+  <div class="article-box">
+    <ul>
+      <li>Delivered through email attachments or malicious links.</li>
+      <li>Encrypts critical files on the system using strong encryption.</li>
+      <li>Displays a ransom message demanding payment in cryptocurrency.</li>
+      <li>Often deletes shadow copies to prevent recovery.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="prevention">
+  <h2>How to Prevent Ransomware Attacks</h2>
+  <div class="article-box">
+    <ol>
+      <li>Avoid opening suspicious email attachments or unknown links.</li>
+      <li>Keep antivirus and security software up to date.</li>
+      <li>Regularly back up your important data to an external or cloud drive.</li>
+      <li>Use multi-factor authentication (MFA) to protect your accounts.</li>
+      <li>Keep your operating system and applications updated.</li>
+    </ol>
+  </div>
+</section>
+<section id="videos">
+  <h2>🎥 Awareness Videos</h2>
+  <div class="video-grid">
+        <iframe src="https://www.youtube.com/embed/HbXRtU-HEC8" allowfullscreen></iframe>
+        <iframe src="https://www.youtube.com/embed/e_CrzLvDHI8" allowfullscreen></iframe>
+        <iframe src="https://www.youtube.com/embed/5NNJMtDCfAw" allowfullscreen></iframe>
+        <iframe src="https://www.youtube.com/embed/-rNc3cEet50" allowfullscreen></iframe>
+        <iframe src="https://www.youtube.com/embed/fc2tbHWZu4I" allowfullscreen></iframe>
+
+  <script>
+  function openVideo(id) {
+      window.open("https://www.youtube.com/watch?v=" + id, "_blank");
+
+  }
+  </script>
+
+  <div id="youtube-search">
+    <h3>Search for More Videos</h3>
+    <input type="text" id="searchQuery" placeholder="Type to search... e.g., Ransomware Prevention">
+    <button onclick="searchYouTube()">Search</button>
+  </div>
+</section>
+
+
+<footer>
+  <p>© 2025 Ransomware Awareness Portal | Created for Cybersecurity Education</p>
+</footer>
+
+<script>
+function searchYouTube() {
+  let query = document.getElementById("searchQuery").value;
+  if (query.trim() === "") return alert("Please enter a search term");
+  window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`, "_blank");
+}
+</script>
+
+</body>
+</html>

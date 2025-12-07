@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ransomware Quiz</title>
+
+<style>
+body {
+  font-family: "Poppins", sans-serif;
+  background: #f5f7fa;
+  margin: 0;
+  padding: 20px;
+}
+.quiz-box {
+  background: #fff;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 10px;
+  max-width: 600px;
+  margin: auto;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.quiz-box button {
+  padding: 10px 15px;
+  background-color: #2b3a67;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.quiz-box button:hover {
+  background-color: #1f2c50;
+}
+</style>
+</head>
+
+<body>
+
+<h2>📝 Ransomware Awareness Quiz</h2>
+
+<div class="quiz-box">
+  <p id="question">Loading question...</p>
+  <div id="options"></div>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <p id="score" style="display:none; font-size:18px; font-weight:600;"></p>
+</div>
+
+<script>
+const quizData = [
+  {
+    question: "What is ransomware?",
+    options: [
+      "A type of antivirus software",
+      "A malicious software that encrypts files",
+      "A backup tool",
+      "A network protocol"
+    ],
+    answer: 1
+  },
+  {
+    question: "How can you prevent ransomware?",
+    options: [
+      "Click unknown email links",
+      "Keep system updated",
+      "Use weak passwords",
+      "Disable antivirus"
+    ],
+    answer: 1
+  },
+  {
+    question: "Which of the following is safe?",
+    options: [
+      "Opening attachments from unknown emails",
+      "Regular backups",
+      "Using public Wi-Fi without VPN",
+      "Sharing passwords"
+    ],
+    answer: 1
+  }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion() {
+  const q = quizData[currentQuestion];
+  document.getElementById("question").innerText = q.question;
+  const optionsDiv = document.getElementById("options");
+  optionsDiv.innerHTML = "";
+  q.options.forEach((opt, index) => {
+    const btn = document.createElement("button");
+    btn.innerText = opt;
+    btn.onclick = () => selectAnswer(index);
+    btn.style.margin = "5px";
+    btn.style.display = "block";
+    btn.style.width = "100%";
+    optionsDiv.appendChild(btn);
+  });
+}
+
+function selectAnswer(index) {
+  if (index === quizData[currentQuestion].answer) score++;
+  document.querySelectorAll("#options button").forEach(b => b.disabled = true);
+}
+
+function nextQuestion() {
+  currentQuestion++;
+  if (currentQuestion < quizData.length) {
+    loadQuestion();
+  } else {
+    document.getElementById("question").style.display = "none";
+    document.getElementById("options").style.display = "none";
+    document.getElementById("nextBtn").style.display = "none";
+    const scoreElem = document.getElementById("score");
+    scoreElem.style.display = "block";
+    scoreElem.innerText = `Your score: ${score} / ${quizData.length}`;
+  }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
+
